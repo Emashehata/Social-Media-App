@@ -1,0 +1,146 @@
+﻿@model Post
+@{
+    // TimeSpan timeSinceCreation = DateTime.UtcNow.Subtract(Model.DateCreated);
+    // string displayTime="";
+    // if (timeSinceCreation.TotalDays >= 1)
+    // {
+    //     displayTime = $"{timeSinceCreation.Days} day ago";
+
+    // }
+    // else if(timeSinceCreation.TotalHours>=1)
+    // {
+    //     displayTime = $"{timeSinceCreation.Hours} hour ago";
+    // }
+    // else if(timeSinceCreation.TotalMinutes>=1)
+    // {
+    //     displayTime = $"{timeSinceCreation.Minutes} minute ago";
+    // }
+    // else
+    // {
+    //     displayTime = "Just now";
+    // }
+    TimeSpan timeSpanSincePosted = DateTime.UtcNow.Subtract(Model.DateCreated);
+
+    string displayTime = timeSpanSincePosted switch
+    {
+        var t when t.TotalDays >= 1 => $"{(int)t.TotalDays}d ago",
+        var t when t.TotalHours >= 1 => $"{(int)t.TotalHours}h ago",
+        var t when t.TotalMinutes >= 1 => $"{(int)t.TotalMinutes}m ago",
+        _ => "Just now"
+    };
+}
+  @* Post heading *@
+  <div class="flex items-start gap-3 p-4">
+      <a>
+          <img src="@(Model.User.ProfilePictureUrl ?? Url.Content("~/images/placeholders/img2.jpg"))"
+               class="w-8 h-8 rounded-full object-cover ring-2 ring-slate-100 shrink-0" />
+      </a>
+
+      <div class="flex-1">
+          <a>
+              <h4 class="text-black font-semibold text-sm">@Model.User.FullName</h4>
+            <div class="text-xs text-slate-500 mt-0.5" title="@Model.DateCreated.ToString("MM/dd/yyyy HH:mm")">@displayTime</div>
+          </a>
+      </div>
+
+      <div class="relative">
+          <button type="button"
+                  class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-slate-100 transition">
+              <ion-icon class="text-xl text-slate-600" name="ellipsis-horizontal"></ion-icon>
+          </button>
+
+          <div class="w-[245px] bg-white rounded-xl shadow-lg border border-slate-200 p-2"
+               uk-dropdown="pos: bottom-right; animation: uk-animation-scale-up uk-transform-origin-top-right; animate-out: true; mode: click">
+
+              <form>
+                  <input type="hidden" name="postId" />
+                  <button type="submit"
+                          class="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100 transition text-left">
+                      <ion-icon name="lock-closed-outline"></ion-icon>
+                      Set as private
+                  </button>
+              </form>
+
+              <hr class="my-2 border-slate-200">
+
+              <form asp-controller="Home" asp-action="Delete">
+                  <input type="hidden" name="postId" />
+                  <button type="submit"
+                          class="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-red-500 hover:bg-red-50 transition text-left">
+                      <ion-icon name="trash-bin-outline"></ion-icon>
+                      Delete Post
+                  </button>
+              </form>
+
+              <form asp-controller="Home" asp-action="Report">
+                  <input type="hidden" name="postId" />
+                  <button type="submit"
+                          class="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100 transition text-left">
+                      <ion-icon class="text-xl shrink-0" name="flag-outline"></ion-icon>
+                      Report
+                  </button>
+              </form>
+          </div>
+      </div>
+  </div>
+
+  @* Post content *@
+  <a>
+      <div class="px-4 pb-3">
+          <p class="text-slate-700 leading-6 font-normal">
+              @Model.Content
+          </p>
+      </div>
+  </a>
+  @if (!string.IsNullOrEmpty(Model.ImageUrl))
+  {
+      <a>
+          <div class="px-4 pb-4">
+              <div class="overflow-hidden rounded-2xl">
+                  <img src="@Model.ImageUrl"
+                       class="w-full h-[400px] object-cover hover:scale-105 transition duration-500" />
+              </div>
+          </div>
+      </a>
+      
+  }
+ 
+
+  @* Icons *@
+  <div class="px-4 pb-4 flex items-center gap-5 text-sm font-medium text-slate-600">
+      <div class="flex items-center gap-2">
+          <a class="w-10 h-10 rounded-full flex items-center justify-center bg-red-50 text-red-500 hover:bg-red-100 transition cursor-pointer">
+              <ion-icon class="text-lg" name="heart"></ion-icon>
+          </a>
+          <a href="#" class="hover:text-slate-900 transition">24</a>
+      </div>
+
+      <div class="flex items-center gap-2">
+          <a class="w-10 h-10 rounded-full flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">
+              <ion-icon class="text-lg" name="chatbubble-ellipses-outline"></ion-icon>
+          </a>
+          <a href="#" class="hover:text-slate-900 transition">5</a>
+      </div>
+
+      <div class="ml-auto">
+          <a class="w-10 h-10 rounded-full flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">
+              <ion-icon class="text-lg" name="bookmark-outline"></ion-icon>
+          </a>
+      </div>
+  </div>
+
+  @* Add comment section *@
+  <div class="border-t border-slate-200 px-4 py-3 flex items-center gap-3 bg-slate-50">
+      <img src="~/images/placeholders/img2.jpg"
+           class="w-8 h-8 rounded-full object-cover" />
+
+      <div class="flex-1">
+          <textarea placeholder="Add a comment..."
+                    rows="1"
+                    class="w-full resize-none rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-black placeholder:text-slate-400 focus:border-slate-300 focus:ring-0 outline-none"></textarea>
+      </div>
+
+      <button class="text-sm font-medium rounded-xl px-4 py-2 bg-blue-600 text-white hover:bg-blue-700 transition">
+          Comment
+      </button>
+  </div>

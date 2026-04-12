@@ -1,0 +1,112 @@
+﻿<header class="fixed top-0 left-0 z-[100] w-full h-[--m-top] flex items-center bg-[#08142c] border-b border-slate-200 shadow-sm">
+    <!-- Left Side -->
+    <div class="2xl:w-[--w-side] lg:w-[--w-side-sm] px-4">
+        <div class="flex items-center gap-2">
+            <button uk-toggle="target: #site__sidebar ; cls :!-translate-x-0"
+                    class="flex items-center justify-center w-10 h-10 text-white rounded-full hover:bg-white/10 xl:hidden group">
+                <ion-icon name="menu-outline" class="text-2xl group-aria-expanded:hidden text-black"></ion-icon>
+                <ion-icon name="close-outline" class="hidden text-2xl group-aria-expanded:block"></ion-icon>
+            </button>
+
+            <div id="logo" class="flex items-center">
+                <a href="#" class="flex items-center gap-2">
+                    <img src="~/images/2227.jpg" class="w-10 md:block hidden"/>
+                    <span class="text-white font-semibold hidden sm:block text-black-50">Instgram</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Side -->
+    <div class="flex-1 px-4">
+        <div class="max-w-[1220px] mx-auto flex items-center justify-between gap-4">
+
+            <!-- Search -->
+            <form id="search--box"
+                  class="relative xl:w-[680px] sm:w-96 w-full rounded-lg overflow-hidden z-20 border border-slate-200 shadow-sm max-md:hidden bg-white">
+
+                <i class="bi bi-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+
+                <input type="text"
+                       name="query"
+                       placeholder="Search posts, friends..."
+                       class="w-full h-11 pl-10 pr-4 !text-black placeholder:!text-gray-400 text-sm bg-white border-none outline-none shadow-none focus:ring-0 focus:outline-none caret-black" />
+            </form>
+
+            <div class="flex items-center gap-3 text-white">
+
+                <!-- Notifications -->
+                <div class="relative">
+                    <button type="button"
+                            class="text-black-50 relative w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition">
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             viewBox="0 0 24 24"
+                             fill="currentColor"
+                             class="w-5 h-5 text-black-50">
+                            <path d="M5.85 3.5a.75.75 0 00-1.117-1 9.719 9.719 0 00-2.348 4.876.75.75 0 001.479.248A8.219 8.219 0 015.85 3.5zM19.267 2.5a.75.75 0 10-1.118 1 8.22 8.22 0 011.987 4.124.75.75 0 001.48-.248A9.72 9.72 0 0019.266 2.5z" />
+                            <path fill-rule="evenodd" d="M12 2.25A6.75 6.75 0 005.25 9v.75a8.217 8.217 0 01-2.119 5.52.75.75 0 00.298 1.206c1.544.57 3.16.99 4.831 1.243a3.75 3.75 0 107.48 0 24.583 24.583 0 004.83-1.244.75.75 0 00.298-1.205 8.217 8.217 0 01-2.118-5.52V9A6.75 6.75 0 0012 2.25zM9.75 18c0-.034 0-.067.002-.1a25.05 25.05 0 004.496 0l.002.1a2.25 2.25 0 11-4.5 0z" clip-rule="evenodd" />
+                        </svg>
+
+                        <span id="notificationsCount"
+                              class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center leading-none border border-white shadow">
+                            0
+                        </span>
+                    </button>
+
+                    <div class="bg-white rounded-2xl shadow-2xl md:w-[365px] w-screen max-w-[95vw] border border-slate-200 overflow-hidden"
+                         uk-drop="offset:10; pos: bottom-right; mode: click; animate-out: true">
+                        <div class="flex items-center justify-between gap-2 p-4 border-b border-slate-100">
+                            <h3 class="font-bold text-lg text-black">Notifications</h3>
+                        </div>
+
+                        <div class="text-sm h-[400px] w-full overflow-y-auto">
+                            <div class="p-4 text-slate-500 font-normal" id="notification-dropdown">
+                                No notifications...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile -->
+                <div class="relative">
+                    <button type="button"
+                            class="rounded-full relative bg-white/10 cursor-pointer shrink-0 p-0.5 hover:bg-white/20 transition">
+                        <img src="~/images/placeholders/img2.jpg"
+                             class="sm:w-9 sm:h-9 w-8 h-8 rounded-full shadow shrink-0 object-cover" />
+                    </button>
+
+                    <div class="bg-white rounded-2xl shadow-2xl w-64 border border-slate-200 overflow-hidden"
+                         uk-drop="offset:10; pos: bottom-right; mode: click; animate-out: true">
+
+                        <a href="#">
+                            <div class="p-4 py-5 flex items-center gap-4 bg-slate-50 border-b border-slate-100">
+                                <img src="~/images/avatar/user.png" class="w-10 h-10 rounded-full shadow object-cover" />
+                                <div class="flex-1">
+                                    <h4 class="text-sm font-medium text-black">Ervis Trupja</h4>
+                                    <div class="text-sm mt-1 text-blue-600">ervistrupja</div>
+                                </div>
+                            </div>
+                        </a>
+
+                        <nav class="p-2">
+                            <a href="#">
+                                <div class="flex items-center gap-2.5 hover:bg-slate-100 p-2.5 rounded-md text-slate-700 transition">
+                                    <ion-icon name="settings-outline" class="text-lg"></ion-icon>
+                                    <span>My Account</span>
+                                </div>
+                            </a>
+
+                            <a href="#">
+                                <div class="flex items-center gap-2.5 hover:bg-red-50 p-2.5 rounded-md text-slate-700 hover:text-red-600 transition">
+                                    <ion-icon name="exit-outline" class="text-lg"></ion-icon>
+                                    <span>Log Out</span>
+                                </div>
+                            </a>
+                        </nav>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</header>

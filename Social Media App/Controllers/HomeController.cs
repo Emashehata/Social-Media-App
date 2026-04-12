@@ -1,25 +1,96 @@
 using Microsoft.AspNetCore.Mvc;
-using Social_Media_App.Models;
+using Microsoft.EntityFrameworkCore;
+using Social_Media_App.Data;
+using Social_Media_App.Data.Models;
+using Social_Media_App.ViewModels.Home;
+using SocialMediaAppData.Models;
 using System.Diagnostics;
 
 namespace Social_Media_App.Controllers
 {
     public class HomeController : Controller
     {
-        public IActionResult Index()
+        private readonly AppDbContext _context;
+
+        public HomeController(AppDbContext context)
         {
-            return View();
+            _context = context;
         }
 
-        public IActionResult Privacy()
+        public async Task<IActionResult> Index()
         {
-            return View();
+            var allPosts = await _context.Posts
+                  .Include(n => n.User)
+                  .OrderByDescending(n => n.DateCreated)
+                  .ToListAsync();
+            return View(allPosts);
+        }
+        [HttpPost]
+        public async Task<IActionResult> CreatePost(PostVM post)
+        {
+            //GET logged in user
+            int loggedInUser = 1;
+            //create a new Post
+            var newPost = new Post
+            {
+                Content = post.Content,
+                DateCreated = DateTime.UtcNow,
+                DateUpdated = DateTime.UtcNow,
+                ImageUrl = "",
+                NrOfReports = 0,
+                UserId = loggedInUser
+            };
+            //check and save the img
+            if (post.Image != null && post.Image.Length > 0)
+            {
+                string rootFolderPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
+                if (post.Image.ContentType.Contains("image"))
+                {
+                    string rootFolderPathImages = Path.Combine(rootFolderPath, "images/Uploaded");
+                    Directory.CreateDirectory(rootFolderPathImages);
+                    string fileName = Guid.NewGuid().ToString() + Path.GetExtension(post.Image.FileName);
+                    string filePath = Path.Combine(rootFolderPathImages, fileName);
+
+                    using (var stream = new FileStream(filePath, FileMode.Create))
+                        await post.Image.CopyToAsync(stream);
+
+                    //set the url to the new post object
+                    newPost.ImageUrl = "/images/Uploaded/" + fileName;
+                }
+            }
+
+            //save the post to the database
+            await _context.Posts.AddAsync(newPost);
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction("Index");
         }
 
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
+        [HttpPost]
+        public async Task<IActionResult> TogglePostLike(PostLikeVM postLikeVM)
         {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+            int loggedInUser = 1;
+            var existingLike = await _context.Likes
+                .FirstOrDefaultAsync(l => l.PostId == postLikeVM.PostId && l.UserId == loggedInUser);
+            if (existingLike != null)
+            {
+                _context.Likes.Remove(existingLike);
+                await _context.SaveChangesAsync();
+            }
+            else
+            {
+                var newLike = new Like()
+                {
+                    PostId = postLikeVM.PostId,
+                    UserId = loggedInUser
+                };
+                await _context.Likes.AddAsync(newLike);
+                await _context.SaveChangesAsync();
+            }
+
+            return RedirectToAction("Index");
+            
+
         }
     }
 }
