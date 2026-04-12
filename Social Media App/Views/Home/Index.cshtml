@@ -1,8 +1,157 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
-}
+﻿ @model List<Post>
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<main id="site__main" class="2xl:ml-[--w-side] xl:ml-[--w-side-sm] p-4 md:p-6 h-[calc(100vh-var(--m-top))] mt-[--m-top] bg-slate-50">
+    <div class="lg:flex 2xl:gap-16 gap-12 max-w-[1100px] mx-auto" id="js-oversized">
+
+        <div class="w-full max-w-[720px] mx-auto">
+
+            <!-- Stories Section -->
+            <div class="mb-8 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 md:p-5">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-bold text-xl text-slate-900">Stories</h3>
+                    <span class="text-sm text-slate-500">Recent updates</span>
+                </div>
+
+                <div class="relative" tabindex="-1" uk-slider="auto play: true; finite: true" uk-lightbox>
+                    <div class="py-2 uk-slider-container">
+                        <ul class="uk-slider-items w-[calc(100%+16px)] flex items-center"
+                            uk-scrollspy="target: > li; cls: uk-animation-scale-up; delay: 80; repeat: true">
+
+                            <!-- Create Story -->
+                            <li class="pr-3">
+                                <button type="button"
+                                        class="group flex flex-col items-center gap-2"
+                                        uk-toggle="target: #create-story">
+
+                                    <div class="md:w-20 md:h-20 w-14 h-14 rounded-full relative grid place-items-center shrink-0
+                                        bg-gradient-to-br from-teal-500 to-cyan-500 text-white shadow-md
+                                        border-4 border-white hover:scale-105 transition duration-300">
+                                        <ion-icon name="camera" class="text-2xl md:text-3xl text-black-50"></ion-icon>
+                                    </div>
+
+                                    <span class="text-xs md:text-sm font-medium text-slate-700 group-hover:text-teal-600 transition">
+                                        Create
+                                    </span>
+                                </button>
+                            </li>
+
+                            <!-- Story Item -->
+                            <li class="pr-3">
+                                <a href="~/images/avatar/user.png" class="group flex flex-col items-center gap-2">
+                                    <div class="p-[3px] rounded-full bg-gradient-to-tr from-pink-500 via-red-500 to-yellow-400 shadow-md">
+                                        <div class="md:w-20 md:h-20 w-14 h-14 rounded-full overflow-hidden border-4 border-white bg-white">
+                                            <img src="~/images/placeholders/img2.jpg" class="w-full h-full object-cover" alt="story" />
+                                        </div>
+                                    </div>
+                                    <span class="text-xs md:text-sm text-slate-700 group-hover:text-slate-900 transition">User 1</span>
+                                </a>
+                            </li>
+
+                            <li class="pr-3">
+                                <a href="~/images/avatar/user.png" class="group flex flex-col items-center gap-2">
+                                    <div class="p-[3px] rounded-full bg-gradient-to-tr from-purple-500 via-pink-500 to-orange-400 shadow-md">
+                                        <div class="md:w-20 md:h-20 w-14 h-14 rounded-full overflow-hidden border-4 border-white bg-white">
+                                            <img src="~/images/placeholders/img2.jpg" class="w-full h-full object-cover" alt="story" />
+                                        </div>
+                                    </div>
+                                    <span class="text-xs md:text-sm text-slate-700 group-hover:text-slate-900 transition">User 2</span>
+                                </a>
+                            </li>
+
+                            <li class="pr-3">
+                                <a href="~/images/avatar/user.png" class="group flex flex-col items-center gap-2">
+                                    <div class="p-[3px] rounded-full bg-gradient-to-tr from-cyan-500 via-sky-500 to-blue-500 shadow-md">
+                                        <div class="md:w-20 md:h-20 w-14 h-14 rounded-full overflow-hidden border-4 border-white bg-white">
+                                            <img src="~/images/placeholders/img2.jpg" class="w-full h-full object-cover" alt="story" />
+                                        </div>
+                                    </div>
+                                    <span class="text-xs md:text-sm text-slate-700 group-hover:text-slate-900 transition">User 3</span>
+                                </a>
+                            </li>
+
+                            <!-- Loading / Empty -->
+                            <li class="pr-3">
+                                <div class="flex flex-col items-center gap-2">
+                                    <div class="md:w-20 md:h-20 w-14 h-14 bg-slate-200 rounded-full animate-pulse"></div>
+                                    <div class="w-12 h-3 bg-slate-200 rounded animate-pulse"></div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            @* create status section *@
+            <div class="w-full xl:space-y-6 space-y-3">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 md:p-4 p-3">
+        
+                    <div class="flex items-center gap-3">
+            
+                        <div class="flex-1" uk-toggle="target: #create-status">
+                            <div class="flex items-center gap-3 bg-slate-100 hover:bg-slate-200/70 transition-all rounded-2xl cursor-pointer px-4 py-3">
+                    
+                                <div class="w-10 h-10 rounded-full overflow-hidden shrink-0 border border-slate-200">
+                                    <img src="~/images/placeholders/img2.jpg" alt="user" class="w-full h-full object-cover" />
+                                </div>
+
+                                <div class="text-slate-500 text-sm md:text-[15px]">
+                                    What do you have in mind?
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cursor-pointer p-2.5 rounded-2xl transition-all bg-pink-100 hover:bg-pink-200 border border-pink-200 shrink-0"
+                             uk-toggle="target: #create-status">
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 class="w-7 h-7 stroke-pink-600 fill-pink-200/70"
+                                 viewBox="0 0 24 24"
+                                 stroke-width="1.5"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"
+                                 fill="none">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                <path d="M15 8h.01" />
+                                <path d="M12 3c7.2 0 9 1.8 9 9s-1.8 9 -9 9s-9 -1.8 -9 -9s1.8 -9 9 -9z" />
+                                <path d="M3.5 15.5l4.5 -4.5c.928 -.893 2.072 -.893 3 0l5 5" />
+                                <path d="M14 14l1 -1c.928 -.893 2.072 -.893 3 0l2.5 2.5" />
+                            </svg>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden text-sm mt-7">
+                @if (Model.Count == 0)
+                {
+                    <div class="p-4 text-center text-slate-500">
+                        No posts to display.
+                    </div>
+                }
+                else{
+                    @foreach (var post in Model)
+                    {
+                       <partial name="Home/_Post" model="post"/>
+                   
+                    }
+
+                }
+               
+
+            </div>
+        </div>
+
+        <div class="flex-1">
+            <div class="lg:space-y-4 lg:pb-8 max-lg:grid sm:grid-cols-2 max-lg:gap-6">
+                <div class="">
+                    <partial name="Sidebar/_SuggestedFriends">
+                </div>
+                <div class="">
+                        <partial name="Sidebar/_TrendsForYou">
+                </div>
+            </div>
+
+        </div>
+    </div>
+</main>
+
+<partial name="Modals/_CreateStory" />
+<partial name="Modals/_CreateStatus" model="new PostVM()"/>
