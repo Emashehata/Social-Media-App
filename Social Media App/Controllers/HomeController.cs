@@ -21,6 +21,9 @@ namespace Social_Media_App.Controllers
         {
             var allPosts = await _context.Posts
                   .Include(n => n.User)
+                  .Include(n=>n.Likes)
+                  .Include(n=>n.Comments)
+                  .ThenInclude(c=>c.User)
                   .OrderByDescending(n => n.DateCreated)
                   .ToListAsync();
             return View(allPosts);
@@ -92,5 +95,42 @@ namespace Social_Media_App.Controllers
             
 
         }
+        [HttpPost]
+        public async Task<IActionResult> AddPostComment(PostCommentVM postCommentVM)
+        {
+            int loggedInUser = 1;
+            
+                var newComment = new Comment()
+                {
+                    PostId = postCommentVM.PostId,
+                    UserId = loggedInUser,
+                    Content= postCommentVM.Content,
+                    DateCreated= DateTime.UtcNow,
+                    DateUpdated= DateTime.UtcNow
+                };
+                await _context.Comments.AddAsync(newComment);
+                await _context.SaveChangesAsync();
+            
+
+            return RedirectToAction("Index");
+
+
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> RemovePostComment(RemoveCommentVM removeCommentVM)
+        {
+            var commentDb = await _context.Comments.FirstOrDefaultAsync(c => c.Id == removeCommentVM.CommentId);
+
+            if (commentDb != null)
+            {
+                _context.Comments.Remove(commentDb);
+                await _context.SaveChangesAsync();
+            }
+
+            return RedirectToAction("Index");
+        }
+
     }
 }

@@ -109,17 +109,21 @@
   @* Icons *@
   <div class="px-4 pb-4 flex items-center gap-5 text-sm font-medium text-slate-600">
       <div class="flex items-center gap-2">
-          <a class="w-10 h-10 rounded-full flex items-center justify-center bg-red-50 text-red-500 hover:bg-red-100 transition cursor-pointer">
-              <ion-icon class="text-lg" name="heart"></ion-icon>
-          </a>
-          <a href="#" class="hover:text-slate-900 transition">24</a>
+        <form asp-controller="Home" asp-action="TogglePostLike" method="post">
+            <input type="hidden" name="postId" value="@Model.Id" />
+            <button type="submit" class="w-10 h-10 rounded-full flex items-center justify-center @(Model.Likes.Any(n=>n.UserId==1)?"bg-red-50 text-red-500" : "")   hover:bg-red-100 transition cursor-pointer">
+                <ion-icon class="text-lg" name="@(Model.Likes.Any(n=>n.UserId==1)? "heart" :"heart-outline")"></ion-icon>
+            </button>
+        </form>
+         
+          <a href="#" class="hover:text-slate-900 transition">@Model.Likes.Count</a>
       </div>
 
       <div class="flex items-center gap-2">
           <a class="w-10 h-10 rounded-full flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">
               <ion-icon class="text-lg" name="chatbubble-ellipses-outline"></ion-icon>
           </a>
-          <a href="#" class="hover:text-slate-900 transition">5</a>
+        <a href="#" class="hover:text-slate-900 transition">@Model.Comments.Count</a>
       </div>
 
       <div class="ml-auto">
@@ -130,17 +134,79 @@
   </div>
 
   @* Add comment section *@
-  <div class="border-t border-slate-200 px-4 py-3 flex items-center gap-3 bg-slate-50">
-      <img src="~/images/placeholders/img2.jpg"
-           class="w-8 h-8 rounded-full object-cover" />
+<div>
+    <div class="p-2.5 border-t border-gray-100 font-normal space-y-3 relative">
 
-      <div class="flex-1">
-          <textarea placeholder="Add a comment..."
-                    rows="1"
-                    class="w-full resize-none rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-black placeholder:text-slate-400 focus:border-slate-300 focus:ring-0 outline-none"></textarea>
-      </div>
+        @foreach (var comment in Model.Comments.OrderByDescending(n => n.DateCreated).Take(3))
+        {
+            TimeSpan commentTimeSpanSincePosted = DateTime.UtcNow.Subtract(comment.DateCreated);
 
-      <button class="text-sm font-medium rounded-xl px-4 py-2 bg-blue-600 text-white hover:bg-blue-700 transition">
-          Comment
-      </button>
-  </div>
+            string commentDisplayTime = commentTimeSpanSincePosted switch
+            {
+                var t when t.TotalDays >= 1 => $"{(int)t.TotalDays}d ago",
+                var t when t.TotalHours >= 1 => $"{(int)t.TotalHours}h ago",
+                var t when t.TotalMinutes >= 1 => $"{(int)t.TotalMinutes}m ago",
+                _ => "Just now"
+            };
+
+            <div class="flex items-start gap-3 relative">
+                <a>
+                    <img src="@(comment.User.ProfilePictureUrl ?? "~/images/placeholers/img1.png")" class="w-6 h-6 mt-1 rounded-full" />
+                </a>
+                <div class="flex-1">
+                    <div class="flex justify-content-between">
+                        <a class="text-black font-medium inline-block flex-grow">
+                            @comment.User.FullName
+                        </a>
+                        <small class="text-black-50">@commentDisplayTime</small>
+                    </div>
+                    <div class="flex items-start justify-between gap-2">
+                        <p class="mt-0.5 text-slate-700 flex-1 min-w-0">
+                            @(comment.Content != null && comment.Content.Length > 30
+                                ? comment.Content.Substring(0, 30) + "..."
+                                : comment.Content)
+                        </p>
+
+                        <form asp-controller="Home" asp-action="RemovePostComment" method="post" class="shrink-0">
+                            <input type="hidden" name="commentId" value="@comment.Id" />
+                            <button type="submit" class="text-red-500 text-xs" title="Remove post comment">
+                                <ion-icon name="trash-outline"></ion-icon>
+                            </button>
+                        </form>
+                    </div>
+                   
+                </div>
+            </div>
+        }
+
+        @if (Model.Comments.Count >= 3)
+        {
+            <div class="p-1.5">
+                <a class="text-black-50 cursor-pointer">
+                    Show all comments
+                </a>
+            </div>
+        }
+
+    </div>
+    <form asp-controller="Home" asp-action="AddPostComment" method="post">
+        <div class="border-t border-slate-200 px-4 py-3 flex items-center gap-3 bg-slate-50">
+            <img src="~/images/placeholders/img2.jpg"
+                 class="w-8 h-8 rounded-full object-cover" />
+
+            <input type="hidden" name="postId" value="@Model.Id" />
+
+            <div class="flex-1">
+                <textarea placeholder="Add a comment..."
+                          rows="1"
+                          name="content"
+                          class="w-full resize-none rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-black placeholder:text-slate-400 focus:border-slate-300 focus:ring-0 outline-none"></textarea>
+            </div>
+
+            <button type="submit"
+                    class="shrink-0 text-sm font-medium rounded-xl px-4 py-2 bg-blue-600 text-white hover:bg-blue-700 transition">
+                Comment
+            </button>
+        </div>
+    </form>
+</div>
