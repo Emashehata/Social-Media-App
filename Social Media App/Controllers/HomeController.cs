@@ -22,6 +22,7 @@ namespace Social_Media_App.Controllers
             var allPosts = await _context.Posts
                   .Include(n => n.User)
                   .Include(n=>n.Likes)
+                  .Include(n=>n.Favorites)
                   .Include(n=>n.Comments)
                   .ThenInclude(c=>c.User)
                   .OrderByDescending(n => n.DateCreated)
@@ -130,6 +131,32 @@ namespace Social_Media_App.Controllers
             }
 
             return RedirectToAction("Index");
+        }
+
+        public async Task<IActionResult> TogglePostFavorite(PostFavoriteVM postFavoriteVM)
+        {
+            int loggedInUser = 1;
+            var existingFavorite = await _context.Favorites
+                .FirstOrDefaultAsync(l => l.PostId == postFavoriteVM.PostId && l.UserId == loggedInUser);
+            if (existingFavorite != null)
+            {
+                _context.Favorites.Remove(existingFavorite);
+                await _context.SaveChangesAsync();
+            }
+            else
+            {
+                var newFavorite = new Favorite()
+                {
+                    PostId = postFavoriteVM.PostId,
+                    UserId = loggedInUser
+                };
+                await _context.Favorites.AddAsync(newFavorite);
+                await _context.SaveChangesAsync();
+            }
+
+            return RedirectToAction("Index");
+
+
         }
 
     }

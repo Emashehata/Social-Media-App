@@ -28,6 +28,8 @@
         var t when t.TotalMinutes >= 1 => $"{(int)t.TotalMinutes}m ago",
         _ => "Just now"
     };
+    bool isFavorited = Model.Favorites.Any(n => n.UserId == 1);
+    bool isLiked = Model.Likes.Any(n => n.UserId == 1);
 }
   @* Post heading *@
   <div class="flex items-start gap-3 p-4">
@@ -111,8 +113,9 @@
       <div class="flex items-center gap-2">
         <form asp-controller="Home" asp-action="TogglePostLike" method="post">
             <input type="hidden" name="postId" value="@Model.Id" />
-            <button type="submit" class="w-10 h-10 rounded-full flex items-center justify-center @(Model.Likes.Any(n=>n.UserId==1)?"bg-red-50 text-red-500" : "")   hover:bg-red-100 transition cursor-pointer">
-                <ion-icon class="text-lg" name="@(Model.Likes.Any(n=>n.UserId==1)? "heart" :"heart-outline")"></ion-icon>
+            <button type="submit" class="button-icon @(isLiked ? "text-red-500 bg-red-100" : "")">
+                <ion-icon class="text-lg"
+                          name="@(isLiked ? "heart" : "heart-outline")"></ion-icon>
             </button>
         </form>
          
@@ -125,11 +128,21 @@
           </a>
         <a href="#" class="hover:text-slate-900 transition">@Model.Comments.Count</a>
       </div>
-
+      @* favourite icon *@
       <div class="ml-auto">
-          <a class="w-10 h-10 rounded-full flex items-center justify-center bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">
-              <ion-icon class="text-lg" name="bookmark-outline"></ion-icon>
-          </a>
+        <div class="flex items-center gap-2.5">
+            <form asp-controller="Home" asp-action="TogglePostFavorite" method="post">
+                <input type="hidden" name="postId" value="@Model.Id" />
+                <button type="submit" class="button-icon ml-auto @(isFavorited ? "text-orange-500 bt-orange-100" : "")">
+                    <ion-icon class="text-lg" name="@(isFavorited ? "bookmark" : "bookmark-outline")"></ion-icon>
+                </button>
+            </form>
+            @if (Model.Favorites.Count > 0)
+            {
+                <a href="#">@Model.Favorites.Count</a>
+            }
+      </div>
+          
       </div>
   </div>
 
