@@ -11,6 +11,7 @@ namespace Social_Media_App.Data.Models
         public string Content { get; set; }
         public string? ImageUrl { get; set; }
         public int NrOfReports { get; set; }
+        public bool IsPrivate { get; set; }
         public DateTime DateCreated { get; set; }
         public DateTime DateUpdated { get; set; }
         //forign key
@@ -20,5 +21,6 @@ namespace Social_Media_App.Data.Models
 
         public ICollection<Like> Likes { get; set; } = new List<Like>();
         public ICollection<Comment> Comments { get; set; } = new List<Comment>();
+        public ICollection<Favorite> Favorites { get; set; } = new List<Favorite>();
     }
 }

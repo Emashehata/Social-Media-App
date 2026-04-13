@@ -55,6 +55,27 @@ namespace Social_Media_App.Migrations
                     b.ToTable("Comments");
                 });
 
+            modelBuilder.Entity("SocialMediaAppData.Models.Favorite", b =>
+                {
+                    b.Property<int>("PostId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Id")
+                        .HasColumnType("int");
+
+                    b.HasKey("PostId", "UserId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Favorites");
+                });
+
             modelBuilder.Entity("SocialMediaAppData.Models.Like", b =>
                 {
                     b.Property<int>("PostId")
@@ -114,6 +135,9 @@ namespace Social_Media_App.Migrations
                     b.Property<string>("ImageUrl")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool>("IsPrivate")
+                        .HasColumnType("bit");
+
                     b.Property<int>("NrOfReports")
                         .HasColumnType("int");
 
@@ -137,6 +161,25 @@ namespace Social_Media_App.Migrations
 
                     b.HasOne("SocialMediaAppData.Models.User", "User")
                         .WithMany("Comments")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Post");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("SocialMediaAppData.Models.Favorite", b =>
+                {
+                    b.HasOne("Social_Media_App.Data.Models.Post", "Post")
+                        .WithMany("Favorites")
+                        .HasForeignKey("PostId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("SocialMediaAppData.Models.User", "User")
+                        .WithMany("Favorites")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
@@ -180,6 +223,8 @@ namespace Social_Media_App.Migrations
                 {
                     b.Navigation("Comments");
 
+                    b.Navigation("Favorites");
+
                     b.Navigation("Likes");
 
                     b.Navigation("Posts");
@@ -188,6 +233,8 @@ namespace Social_Media_App.Migrations
             modelBuilder.Entity("Social_Media_App.Data.Models.Post", b =>
                 {
                     b.Navigation("Comments");
+
+                    b.Navigation("Favorites");
 
                     b.Navigation("Likes");
                 });
