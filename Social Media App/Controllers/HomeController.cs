@@ -19,12 +19,16 @@ namespace Social_Media_App.Controllers
 
         public async Task<IActionResult> Index()
         {
+            int loggedInUser = 1;
             var allPosts = await _context.Posts
+                  .Where(n => (!n.IsPrivate || n.UserId == loggedInUser) && n.Reports.Count < 5)
+                  //.Where(n => !n.IsPrivate)
                   .Include(n => n.User)
                   .Include(n=>n.Likes)
                   .Include(n=>n.Favorites)
                   .Include(n=>n.Comments)
                   .ThenInclude(c=>c.User)
+                  .Include(n => n.Reports)
                   .OrderByDescending(n => n.DateCreated)
                   .ToListAsync();
             return View(allPosts);
@@ -118,6 +122,24 @@ namespace Social_Media_App.Controllers
 
         }
 
+        [HttpPost]
+        public async Task<IActionResult> AddPostReport(PostReportVM postReportVM)
+        {
+            int loggedInUserId = 1;
+
+            //Creat a post object
+            var newReport = new Report()
+            {
+                UserId = loggedInUserId,
+                PostId = postReportVM.PostId,
+                DateCreated = DateTime.UtcNow,
+            };
+            await _context.Reports.AddAsync(newReport);
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction("Index");
+        }
+
 
         [HttpPost]
         public async Task<IActionResult> RemovePostComment(RemoveCommentVM removeCommentVM)
@@ -132,7 +154,7 @@ namespace Social_Media_App.Controllers
 
             return RedirectToAction("Index");
         }
-
+        [HttpPost]
         public async Task<IActionResult> TogglePostFavorite(PostFavoriteVM postFavoriteVM)
         {
             int loggedInUser = 1;
@@ -158,6 +180,19 @@ namespace Social_Media_App.Controllers
 
 
         }
-
+        [HttpPost]
+        public async Task<IActionResult> TogglePostVisibility(PostVisibilityVM postVisibilityVM)
+        { 
+            int loggedInUser = 1;
+            var existingPost = await _context.Posts
+                .FirstOrDefaultAsync(l => l.Id == postVisibilityVM.PostId && l.UserId== loggedInUser);
+            if (existingPost != null)
+            {
+                existingPost.IsPrivate= !existingPost.IsPrivate;
+                _context.Posts.Update(existingPost);
+                await _context.SaveChangesAsync();
+            }
+            return RedirectToAction("Index");
+        }
     }
 }
