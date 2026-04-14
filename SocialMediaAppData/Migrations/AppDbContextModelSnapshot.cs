@@ -94,6 +94,27 @@ namespace Social_Media_App.Migrations
                     b.ToTable("Likes");
                 });
 
+            modelBuilder.Entity("SocialMediaAppData.Models.Report", b =>
+                {
+                    b.Property<int>("PostId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Id")
+                        .HasColumnType("int");
+
+                    b.HasKey("PostId", "UserId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Reports");
+                });
+
             modelBuilder.Entity("SocialMediaAppData.Models.User", b =>
                 {
                     b.Property<int>("Id")
@@ -208,6 +229,25 @@ namespace Social_Media_App.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("SocialMediaAppData.Models.Report", b =>
+                {
+                    b.HasOne("Social_Media_App.Data.Models.Post", "Post")
+                        .WithMany("Reports")
+                        .HasForeignKey("PostId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("SocialMediaAppData.Models.User", "User")
+                        .WithMany("Reports")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Post");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Social_Media_App.Data.Models.Post", b =>
                 {
                     b.HasOne("SocialMediaAppData.Models.User", "User")
@@ -228,6 +268,8 @@ namespace Social_Media_App.Migrations
                     b.Navigation("Likes");
 
                     b.Navigation("Posts");
+
+                    b.Navigation("Reports");
                 });
 
             modelBuilder.Entity("Social_Media_App.Data.Models.Post", b =>
@@ -237,6 +279,8 @@ namespace Social_Media_App.Migrations
                     b.Navigation("Favorites");
 
                     b.Navigation("Likes");
+
+                    b.Navigation("Reports");
                 });
 #pragma warning restore 612, 618
         }
