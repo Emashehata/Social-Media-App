@@ -16,11 +16,19 @@ namespace Social_Media_App.Data
         public DbSet<Comment> Comments { get; set; }
         public DbSet<Favorite> Favorites { get; set; }
         public DbSet<Report> Reports { get; set; }
+        public DbSet<Story> Stories { get; set; }
+        public DbSet<Hashtag> Hashtags { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<User>()
                .HasMany(u => u.Posts)
+               .WithOne(p => p.User)
+               .HasForeignKey(p => p.UserId);
+
+
+            modelBuilder.Entity<User>()
+               .HasMany(u => u.Stories)
                .WithOne(p => p.User)
                .HasForeignKey(p => p.UserId);
 

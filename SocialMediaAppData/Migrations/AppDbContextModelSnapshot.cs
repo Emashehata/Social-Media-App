@@ -76,6 +76,32 @@ namespace Social_Media_App.Migrations
                     b.ToTable("Favorites");
                 });
 
+            modelBuilder.Entity("SocialMediaAppData.Models.Hashtag", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Count")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DateUpdated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Hashtags");
+                });
+
             modelBuilder.Entity("SocialMediaAppData.Models.Like", b =>
                 {
                     b.Property<int>("PostId")
@@ -115,6 +141,33 @@ namespace Social_Media_App.Migrations
                     b.ToTable("Reports");
                 });
 
+            modelBuilder.Entity("SocialMediaAppData.Models.Story", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ImageUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Stories");
+                });
+
             modelBuilder.Entity("SocialMediaAppData.Models.User", b =>
                 {
                     b.Property<int>("Id")
@@ -126,6 +179,9 @@ namespace Social_Media_App.Migrations
                     b.Property<string>("FullName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
 
                     b.Property<string>("ProfilePictureUrl")
                         .HasColumnType("nvarchar(max)");
@@ -155,6 +211,9 @@ namespace Social_Media_App.Migrations
 
                     b.Property<string>("ImageUrl")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
 
                     b.Property<bool>("IsPrivate")
                         .HasColumnType("bit");
@@ -248,6 +307,17 @@ namespace Social_Media_App.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("SocialMediaAppData.Models.Story", b =>
+                {
+                    b.HasOne("SocialMediaAppData.Models.User", "User")
+                        .WithMany("Stories")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Social_Media_App.Data.Models.Post", b =>
                 {
                     b.HasOne("SocialMediaAppData.Models.User", "User")
@@ -270,6 +340,8 @@ namespace Social_Media_App.Migrations
                     b.Navigation("Posts");
 
                     b.Navigation("Reports");
+
+                    b.Navigation("Stories");
                 });
 
             modelBuilder.Entity("Social_Media_App.Data.Models.Post", b =>
