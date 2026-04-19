@@ -1,0 +1,53 @@
+﻿<div id="postDeleteDialog" uk-modal>
+    <div class="uk-modal-dialog relative mx-auto bg-white rounded-2xl shadow-2xl w-[420px] overflow-hidden border border-slate-100">
+
+        <!-- Top Accent -->
+        <div class="h-1.5 w-full bg-gradient-to-r from-red-500 via-rose-500 to-orange-400"></div>
+
+        <!-- Close Button -->
+        <button type="button"
+                class="absolute top-4 right-4 w-9 h-9 flex items-center justify-center rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-700 transition uk-modal-close">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                 stroke-width="1.8" stroke="currentColor" class="w-5 h-5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+
+        <!-- Modal Content -->
+        <div class="p-6 pt-7">
+            <!-- Icon -->
+            <div class="w-14 h-14 rounded-2xl bg-red-50 text-red-500 flex items-center justify-center mb-4 shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                     stroke-width="1.8" stroke="currentColor" class="w-7 h-7">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M12 9v3.75m0 3.75h.007M21 12A9 9 0 1112 3a9 9 0 019 9z" />
+                </svg>
+            </div>
+
+            <!-- Header -->
+            <h2 class="text-xl font-bold text-black text-slate-800 mb-2">Delete Post</h2>
+
+            <!-- Body -->
+            <p class="text-sm leading-6 text-slate-500 mb-6">
+                Are you sure you want to delete this post? This action cannot be undone.
+            </p>
+
+            <!-- Footer -->
+            <form asp-controller="Home" asp-action="PostRemove" class="flex justify-end gap-3">
+                <input type="hidden" name="postId" id="deleteConfirmationPostId" value="" />
+
+                <button type="button"
+                        class="px-4 py-2 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-800 transition uk-modal-close font-medium">
+                    Cancel
+                </button>
+
+                <button type="submit"
+                        style="background:#ef4444 !important; color:#ffffff !important; border:none !important; font-weight:600 !important; padding:10px 20px !important; border-radius:12px !important; display:inline-flex !important; align-items:center !important; justify-content:center !important;"
+                        class="delete-btn">
+                    Delete
+                </button>
+               
+            </form>
+        </div>
+    </div>
+</div>

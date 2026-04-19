@@ -1,0 +1,66 @@
+﻿@using SocialMediaAppData.Models
+@model List<Story>
+
+ 
+
+            <!-- Stories Section -->
+            <div class="mb-8 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 md:p-5">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-bold text-xl text-slate-900">Stories</h3>
+                    <span class="text-sm text-slate-500">Recent updates</span>
+                </div>
+
+                <div class="relative" tabindex="-1" uk-slider="auto play: true; finite: true" uk-lightbox>
+                    <div class="py-2 uk-slider-container">
+                        <ul class="uk-slider-items w-[calc(100%+16px)] flex items-center"
+                            uk-scrollspy="target: > li; cls: uk-animation-scale-up; delay: 80; repeat: true">
+
+                            <!-- Create Story -->
+                            <li class="pr-3">
+                                <button type="button"
+                                        class="group flex flex-col items-center gap-2"
+                                        uk-toggle="target: #create-story">
+
+                                    <div class="md:w-20 md:h-20 w-14 h-14 rounded-full relative grid place-items-center shrink-0
+                                        bg-gradient-to-br from-teal-500 to-cyan-500 text-white shadow-md
+                                        border-4 border-white hover:scale-105 transition duration-300">
+                                        <ion-icon name="camera" class="text-2xl md:text-3xl text-black-50"></ion-icon>
+                                    </div>
+
+                                    <span class="text-xs md:text-sm font-medium text-slate-700 group-hover:text-teal-600 transition">
+                                        Create
+                                    </span>
+                                </button>
+                            </li>
+
+                            <!-- Story Item -->
+                            @foreach (var story in Model)
+                            {
+                                <li class="pr-3">
+                                    <a href="@story.ImageUrl" class="group flex flex-col items-center gap-2">
+                                        <div class="p-[3px] rounded-full bg-gradient-to-tr from-pink-500 via-red-500 to-yellow-400 shadow-md">
+                                            <div class="md:w-20 md:h-20 w-14 h-14 rounded-full overflow-hidden border-4 border-white bg-white">
+                                                <img src="@story.User.ProfilePictureUrl" class="w-full h-full object-cover" alt="story" />
+                                            </div>
+                                        </div>
+                                        <span class="text-xs md:text-sm text-slate-700 group-hover:text-slate-900 transition">User 1</span>
+                                    </a>
+                                </li>
+                            }
+
+                             
+
+                            <!-- Loading / Empty -->
+                            <li class="pr-3">
+                                <div class="flex flex-col items-center gap-2">
+                                    <div class="md:w-20 md:h-20 w-14 h-14 bg-slate-200 rounded-full animate-pulse"></div>
+                                    <div class="w-12 h-3 bg-slate-200 rounded animate-pulse"></div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+             
+            
+ 

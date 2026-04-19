@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Social_Media_App.Data;
 using Social_Media_App.Data.Models;
 using Social_Media_App.ViewModels.Home;
+using SocialMediaAppData.Helpers;
 using SocialMediaAppData.Models;
 using System.Diagnostics;
 
@@ -21,7 +22,7 @@ namespace Social_Media_App.Controllers
         {
             int loggedInUser = 1;
             var allPosts = await _context.Posts
-                  .Where(n => (!n.IsPrivate || n.UserId == loggedInUser) && n.Reports.Count < 5)
+                  .Where(n => (!n.IsPrivate || n.UserId == loggedInUser) && n.Reports.Count < 5 && !n.IsDeleted)
                   //.Where(n => !n.IsPrivate)
                   .Include(n => n.User)
                   .Include(n=>n.Likes)
@@ -70,6 +71,34 @@ namespace Social_Media_App.Controllers
             //save the post to the database
             await _context.Posts.AddAsync(newPost);
             await _context.SaveChangesAsync();
+
+            //find and store hash tags
+            var postHashtags = HashtagHelper.GetHashtags(post.Content);
+            foreach (var hashtag in postHashtags)
+            {
+                var hashtagDb= await _context.Hashtags.FirstOrDefaultAsync(h => h.Name == hashtag);
+                if(hashtagDb != null)
+                {
+                    hashtagDb.Count++;
+                    hashtagDb.DateUpdated= DateTime.UtcNow;
+                    _context.Hashtags.Update(hashtagDb);
+                    await _context.SaveChangesAsync();
+
+                }
+                else
+                {
+                    var newHashtag = new Hashtag()
+                    {
+                        Name = hashtag,
+                        Count = 1,
+                        DateCreated = DateTime.UtcNow,
+                        DateUpdated = DateTime.UtcNow
+                    };
+                    await _context.Hashtags.AddAsync(newHashtag);
+                    await _context.SaveChangesAsync();
+                }
+                
+            }
 
             return RedirectToAction("Index");
         }
@@ -192,6 +221,37 @@ namespace Social_Media_App.Controllers
                 _context.Posts.Update(existingPost);
                 await _context.SaveChangesAsync();
             }
+            return RedirectToAction("Index");
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> PostRemove(PostRemoveVM postRemoveVM)
+        {
+            var postDb = await _context.Posts.FirstOrDefaultAsync(c => c.Id == postRemoveVM.PostId);
+
+            if (postDb != null)
+            {
+                postDb.IsDeleted = true;
+                _context.Posts.Update(postDb);
+                await _context.SaveChangesAsync();
+                //update hashtags count
+                var postHashtags = HashtagHelper.GetHashtags(postDb.Content);
+                foreach (var hashtag in postHashtags)
+                {
+                    var hashtagDb = await _context.Hashtags.FirstOrDefaultAsync(h => h.Name == hashtag);
+                    if (hashtagDb != null)
+                    {
+                        hashtagDb.Count--;
+                        hashtagDb.DateUpdated = DateTime.UtcNow;
+                        _context.Hashtags.Update(hashtagDb);
+                        await _context.SaveChangesAsync();
+                    }
+
+
+                }
+            }
+
+
             return RedirectToAction("Index");
         }
     }

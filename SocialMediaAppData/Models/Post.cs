@@ -14,6 +14,7 @@ namespace Social_Media_App.Data.Models
         public bool IsPrivate { get; set; }
         public DateTime DateCreated { get; set; }
         public DateTime DateUpdated { get; set; }
+        public bool IsDeleted { get; set; }
         //forign key
         public int UserId { get; set; }
 
