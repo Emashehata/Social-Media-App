@@ -1,4 +1,9 @@
-﻿<div id="site__sidebar"
+﻿@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+}
+
+<div id="site__sidebar"
      class="fixed top-0 left-0 z-[99] pt-[--m-top] overflow-hidden transition-transform xl:duration-300 max-xl:w-full max-xl:-translate-x-full">
 
     <div class="p-3 bg-white shadow-2xl 2xl:w-72 sm:w-64 w-[78%] h-[calc(100vh-64px)] relative z-30 max-lg:border-r border-slate-200 rounded-r-3xl">
@@ -14,20 +19,30 @@
                 <ul class="space-y-1.5">
                     <li>
                         <a asp-controller="Home" asp-action="Index"
-                               class="flex items-center gap-3 px-3 py-2.5 rounded-2xl bg-blue-600 text-white shadow-md">
-                            <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center">
-                                <i class="fa-solid fa-house text-[14px] text-white"></i>
+                               class="flex items-center gap-3 px-3 py-2.5 rounded-2xl transition duration-200 group active:scale-[0.98]
+                            @(currentController == "Home" && currentAction == "Index" ? "bg-blue-600 text-white shadow-md" : "text-slate-700 hover:bg-blue-50 hover:text-blue-600")">
+        
+                            <div class="w-9 h-9 rounded-xl flex items-center justify-center transition
+                                @(currentController == "Home" && currentAction == "Index" ? "bg-white/20" : "bg-slate-100 group-hover:bg-blue-100")">
+                                <i class="fa-solid fa-house text-[14px]
+                                @(currentController == "Home" && currentAction == "Index" ? "text-white" : "text-slate-500 group-hover:text-blue-600")"></i>
                             </div>
-                            <span class="font-semibold text-[15px]">Home</span>
+
+                            <span class="font-medium text-[15px]">Home</span>
                         </a>
                     </li>
 
                     <li>
-                        <a href="#"
-                               class="flex items-center gap-3 px-3 py-2.5 rounded-2xl text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition duration-200 group active:scale-[0.98]">
-                            <div class="w-9 h-9 rounded-xl bg-slate-100 group-hover:bg-blue-100 flex items-center justify-center transition">
-                                <i class="fa-solid fa-bookmark text-[14px] text-slate-500 group-hover:text-blue-600"></i>
+                        <a asp-controller="Favorites" asp-action="Index"
+                               class="flex items-center gap-3 px-3 py-2.5 rounded-2xl transition duration-200 group active:scale-[0.98]
+                            @(currentController == "Favorites" && currentAction == "Index" ? "bg-blue-600 text-white shadow-md" : "text-slate-700 hover:bg-blue-50 hover:text-blue-600")">
+        
+                            <div class="w-9 h-9 rounded-xl flex items-center justify-center transition
+                                @(currentController == "Favorites" && currentAction == "Index" ? "bg-white/20" : "bg-slate-100 group-hover:bg-blue-100")">
+                                <i class="fa-solid fa-bookmark text-[14px]
+                                @(currentController == "Favorites" && currentAction == "Index" ? "text-white" : "text-slate-500 group-hover:text-blue-600")"></i>
                             </div>
+
                             <span class="font-medium text-[15px]">Favorites</span>
                         </a>
                     </li>
@@ -54,11 +69,16 @@
 
                 <ul class="space-y-1.5">
                     <li>
-                        <a href="#"
-                               class="flex items-center gap-3 px-3 py-2.5 rounded-2xl text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition duration-200 group active:scale-[0.98]">
-                            <div class="w-9 h-9 rounded-xl bg-slate-100 group-hover:bg-blue-100 flex items-center justify-center transition">
-                                <i class="fa-solid fa-gear text-[14px] text-slate-500 group-hover:text-blue-600"></i>
+                        <a asp-controller="Settings" asp-action="Index"
+                               class="flex items-center gap-3 px-3 py-2.5 rounded-2xl transition duration-200 group active:scale-[0.98]
+                            @(currentController == "Settings" && currentAction == "Index" ? "bg-blue-600 text-white shadow-md" : "text-slate-700 hover:bg-blue-50 hover:text-blue-600")">
+        
+                            <div class="w-9 h-9 rounded-xl flex items-center justify-center transition
+                                @(currentController == "Settings" && currentAction == "Index" ? "bg-white/20" : "bg-slate-100 group-hover:bg-blue-100")">
+                                <i class="fa-solid fa-gear text-[14px]
+                                @(currentController == "Settings" && currentAction == "Index" ? "text-white" : "text-slate-500 group-hover:text-blue-600")"></i>
                             </div>
+
                             <span class="font-medium text-[15px]">Settings</span>
                         </a>
                     </li>
