@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Social_Media_App.Data;
 using SocialMediaAppData.Helpers;
+using SocialMediaAppData.Services;
 
 namespace Social_Media_App
 {
@@ -15,6 +16,11 @@ namespace Social_Media_App
             //database configration
             var dbConnectionString = builder.Configuration.GetConnectionString("Default");
             builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(dbConnectionString));
+            builder.Services.AddScoped<IPostsService, PostsService>();
+            builder.Services.AddScoped<IHashtagsService, HashtagsService>();
+            builder.Services.AddScoped<IStoriesService, StoriesService>();
+            builder.Services.AddScoped<IFilesService, FilesService>();
+            builder.Services.AddScoped<IUsersService, UsersService>();
 
             var app = builder.Build();
             //seed the database with intial data

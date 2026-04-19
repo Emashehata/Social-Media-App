@@ -1,0 +1,100 @@
+﻿@model List<Post>
+
+<main id="site__main" class="2xl:ml-[--w-side] xl:ml-[--w-side-sm] p-4 md:p-6 h-[calc(100vh-var(--m-top))] mt-[--m-top] bg-slate-50">
+    <div class="lg:flex 2xl:gap-16 gap-12 max-w-[1100px] mx-auto" id="js-oversized">
+
+        <div class="w-full max-w-[720px] mx-auto">
+            @await Component.InvokeAsync("Stories")
+            @* create status section *@
+            <div class="w-full xl:space-y-6 space-y-3">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 md:p-4 p-3">
+        
+                    <div class="flex items-center gap-3">
+            
+                        <div class="flex-1" uk-toggle="target: #create-status">
+                            <div class="flex items-center gap-3 bg-slate-100 hover:bg-slate-200/70 transition-all rounded-2xl cursor-pointer px-4 py-3">
+                    
+                                <div class="w-10 h-10 rounded-full overflow-hidden shrink-0 border border-slate-200">
+                                    <img src="~/images/placeholders/img2.jpg" alt="user" class="w-full h-full object-cover" />
+                                </div>
+
+                                <div class="text-slate-500 text-sm md:text-[15px]">
+                                    What do you have in mind?
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cursor-pointer p-2.5 rounded-2xl transition-all bg-pink-100 hover:bg-pink-200 border border-pink-200 shrink-0"
+                             uk-toggle="target: #create-status">
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 class="w-7 h-7 stroke-pink-600 fill-pink-200/70"
+                                 viewBox="0 0 24 24"
+                                 stroke-width="1.5"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"
+                                 fill="none">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                <path d="M15 8h.01" />
+                                <path d="M12 3c7.2 0 9 1.8 9 9s-1.8 9 -9 9s-9 -1.8 -9 -9s1.8 -9 9 -9z" />
+                                <path d="M3.5 15.5l4.5 -4.5c.928 -.893 2.072 -.893 3 0l5 5" />
+                                <path d="M14 14l1 -1c.928 -.893 2.072 -.893 3 0l2.5 2.5" />
+                            </svg>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden text-sm mt-7">
+                @if (Model.Count == 0)
+                {
+                    <div class="p-4 text-center text-slate-500">
+                        No posts to display.
+                    </div>
+                }
+                else{
+                    @foreach (var post in Model)
+                    {
+                       <partial name="Home/_Post" model="post"/>
+                   
+                    }
+
+                }
+               
+
+            </div>
+        </div>
+
+        <div class="flex-1">
+            <div class="lg:space-y-4 lg:pb-8 max-lg:grid sm:grid-cols-2 max-lg:gap-6">
+                <div class="">
+                    <partial name="Sidebar/_SuggestedFriends">
+                </div>
+                <div class="">
+                        @await Component.InvokeAsync("Hashtags")
+                </div>
+            </div>
+
+        </div>
+    </div>
+</main>
+
+<partial name="Modals/_CreateStory" model="new StoryVM()"/>
+<partial name="Modals/_CreateStatus" model="new PostVM()"/>
+<partial name="Home/_PostDeleteConfirmation" />
+
+<script>
+    function openPostDeleteConfirmation(postId, btn) {
+        const input = document.getElementById('deleteConfirmationPostId');
+        if (input) input.value = postId;
+
+        const dropdownEl = btn.closest('[uk-dropdown]');
+        if (dropdownEl) {
+            UIkit.dropdown(dropdownEl).hide(false);
+        }
+
+        const modalEl = document.getElementById('postDeleteDialog');
+        if (modalEl) {
+            UIkit.modal(modalEl).show();
+        }
+    }
+</script>
